@@ -1,91 +1,90 @@
 # 🌐 Simülasyon Mühendisliği Müfredatı (Simulation Engineering Curriculum)
 
+<p align="center">
+  <img src="./banner.png" alt="Simulation Engineering Banner" width="100%">
+</p>
+
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Academic Rigor](https://img.shields.io/badge/Academic-Rigor-red.svg)](https://arxiv.org/)
+[![Status: Heavy Development](https://img.shields.io/badge/Status-Heavy_Development-orange.svg)](#)
 
-Bu depo, **Simülasyon Mühendisliği** alanında dünyada 1 numara olma vizyonuyla hazırlanmış; kendi kendini eğiten, sistem düzeyinde düşünebilen ve geleceği dijital ortamda inşa eden mühendisler yetiştirmek için oluşturulmuş açık kaynaklı bir "Başarı Manifestosu" ve eğitim yol haritasıdır.
+
+Bu depo, **Simülasyon Mühendisliği** alanında dünyada 1 numara olma vizyonuyla hazırlanmış; kendi kendini eğiten, sistem düzeyinde düşünebilen ve geleceği dijital ortamda inşa eden mühendisler yetiştirmek için oluşturulmuş açık kaynaklı bir **"Başarı Manifestosu"** ve **akademik eğitim yol haritasıdır.**
 
 ---
 
-## 🎯 Vizyonumuz: Küresel Liderlik
+## 🎯 Vizyonumuz: Küresel Liderlik ve Dijital Egemenlik
 
-Simülasyon, modern teknolojinin laboratuvarıdır. Roketlerin uzaya fırlatılmadan önceki ilk uçuşu, otonom araçların ilk kazası, yapay zeka ajanlarının ilk kararları fiziksel dünyada değil, simülasyon ortamlarında gerçekleşir. 
+Simülasyon, modern teknolojinin hem kuluçka merkezi hem de nihai doğrulama laboratuvarıdır. Roketlerin uzaya fırlatılmadan önceki ilk uçuşu, otonom araçların milyarlarca kilometrelik test sürüşleri ve yapay zeka tabanlı robotik sistemlerin ilk adımları fiziksel dünyada değil, simülasyon ortamlarında gerçekleşir. Fiziksel dünyada hata yapmanın maliyeti ölümcül ve milyarlarca dolarken, simülasyon dünyasında bu maliyet sadece bir simülasyon döngüsünün yeniden başlatılmasıdır.
 
-Amacımız; bu kritik alanda sadece dışarıdan yazılım lisansı alan bir pazar olmak değil, **simülasyon çekirdeklerini, algoritmalarını ve dijital ikiz felsefesini baştan yazan küresel bir güç olmaktır.**
+Bugün küresel ölçekte lider olmanın yolu, sadece fiziksel ürün üretmekten değil, bu ürünlerin **dijital ikizlerini, fizik motorlarını ve simülasyon çekirdeklerini baştan yazabilen egemen yazılım ekosistemlerine sahip olmaktan geçer.** Amacımız; bu kritik alanda sadece dışarıdan hazır yazılım lisansı alan bir kullanıcı pazar olmak değil, simülasyon algoritmalarını ve çözücü çekirdeklerini en alt katmandan itibaren tasarlayan, optimize eden ve yöneten küresel bir mühendislik gücü olmaktır.
 
 ---
 
 ## 🌍 Küresel Devler: Onlar Nasıl Başardı?
 
-Simülasyon teknolojilerinde bugün pazar lideri olan ülkelerin (ABD, Almanya, Fransa, Kanada) ulaştıkları noktanın arkasında tesadüfler değil, on yıllara yayılan sistematik bir devlet/sanayi politikası yatar:
+Simülasyon teknolojilerinde bugün pazara yön veren ülkelerin (ABD, Almanya, Fransa, Kanada) ulaştıkları hegemonik noktanın arkasında tesadüfler değil, on yıllara yayılan sistematik devlet-sanayi-akademi iş birlikleri yatar. Ancak bu devasa başarı hikayeleri, günümüzün hızla değişen teknolojik dünyasında onları aynı zamanda hantal ve eski nesil teknolojilere bağımlı (**legacy-bound**) hale getiren birer prangaya dönüşmüştür.
 
-1. **ABD (Savunma ve Uzay İtici Gücü):** Soğuk Savaş döneminden itibaren Savunma Bakanlığı (DoD) ve NASA'nın sınırsız bütçeleriyle ilk simülasyon dilleri geliştirildi. Sanayi, akademi ve ordu üçgeni ("Military-Industrial Complex") ile devasa simülasyon ekosistemleri (Ansys vb.) yaratıldı.
-2. **Almanya (Sanayi ve Akademi Entegrasyonu):** Endüstri 4.0 felsefesini devlet politikası yaptılar. Üniversiteler, fabrikaların doğrudan Ar-Ge laboratuvarı gibi çalıştı. Yazılım ve fiziksel makine (Donanım-Döngüde / HIL) arasındaki sınırları kaldırarak üretim simülasyonlarında tekel oldular (Siemens, dSPACE).
-3. **Fransa (Derin Matematik ve Tasarım Gelenekleri):** Tarihsel olarak çok güçlü olan matematik ekollerini, havacılık (Dassault) tasarımıyla birleştirdiler. Bugün dünyanın kullandığı 3D CAD ve CAE (Bilgisayar Destekli Mühendislik) yazılımlarının temel algoritmaları bu sayede atıldı.
-
-**Özetle başarı formülleri:** Erken başlama, savunma/sanayi destekli dev bütçeler ve ağır kurumsal yapılardı. Ancak bu durum onları günümüzde **hantal ve eski nesil teknolojilere bağımlı (legacy-bound)** hale getirmiştir.
-
----
-
-## 🚀 Biz Nasıl 1 Numara Olacağız? (Stratejik Manifestomuz)
-
-Kuralları onların koyduğu, 40 yıllık eski kod tabanlarına sahip hantal sistemlerle *onların oyununda* rekabet edemeyiz. **Bizim stratejimiz, oyunu değiştirmektir (Leapfrogging).** Dünyada 1 numara olmak için şu adımları izleyeceğiz:
-
-### 1. "AI-Native" (Yapay Zeka Doğalı) Simülasyonlar İnşa Etmek
-Devlerin 90'larda yazılmış simülasyon motorları yapay zekayı sonradan bir "yama" olarak eklemeye çalışıyor. Biz ise müfredatımızı ve projelerimizi en baştan AI, Makine Öğrenmesi ve Reinforcement Learning (Pekiştirmeli Öğrenme) temelleri üzerine kuracağız. Fizik motorlarının hesaplama yükünü Derin Öğrenme modelleri (PINNs - Physics-Informed Neural Networks) ile hafifleterek onlardan 100 kat daha hızlı simülasyonlar geliştireceğiz.
-
-### 2. Ağır Sanayi Yerine "Agile & Edge" (Çevik ve Uç Bilişim) Odaklılık
-Büyük, hantal sunucu simülasyonları yerine; uç cihazlarda (Edge), otonom sistemlerin (İHA'lar, robotlar) doğrudan kendi içlerinde koşabilen, hafifletilmiş, gerçek zamanlı simülasyon mimarilerine odaklanacağız. Gelecek, devasa odalarda değil, sahada çalışan akıllı sistemlerin kendi iç simülasyonlarındadır.
-
-### 3. Açık Kaynak Topluluğu ve "Alaylı" Zekası
-En büyük gücümüz bürokrasiye takılmayan, açık kaynak felsefesiyle büyüyen, GitHub'da örgütlenen bağımsız geliştirici ordumuz olacak. Üniversite duvarlarının dışına taşan, tutkuyla kod yazan (vibe coding), global açık kaynak projelere katkı veren bir topluluk yaratacağız. Bu depo, o topluluğun eğitim kışlasıdır.
-
-### 4. Güvenlik ve Hızın Birleşimi (Security by Design)
-Simülasyonlar gerçeğin kopyasıdır ve bu kopyalar siber saldırılara karşı kırılgandır. Geliştireceğimiz simülasyon mühendisliği disiplinini, en temelden "Siber Güvenlik" prensipleriyle (Security by Design) öreceğiz. Dış dünyada güvenlik bir yama iken, bizde sistemin temel bir yapıtaşı olacak.
+| Ülke / Bölge | Tarihsel İtici Güç | Temel Odak Noktaları | Başarı Formülü | Günümüzdeki Zayıf Karınları (Legacy Bottlenecks) |
+| :--- | :--- | :--- | :--- | :--- |
+| **ABD** | Savunma ve Uzay (DoD, NASA) | Havacılık, Askeri Çarpışma, Akışkanlar Dinamiği | Sınırsız devlet bütçeleri, askeri-endüstriyel kompleks entegrasyonu | 40-50 yıllık FORTRAN/C tabanlı eski kod blokları, hantal paralel hesaplama yapıları, AI entegrasyonunda gecikme. |
+| **Almanya** | Otomotiv ve Fabrika Otomasyonu | Endüstri 4.0, HIL (Hardware-in-the-Loop) Sistemleri, Üretim Hatları | Üniversite-Sanayi doğrudan Ar-Ge entegrasyonu, hassas makine mühendisliği | Ağır ve kapalı lisanslama modelleri, bulut (cloud-native) mimarilere geçişteki bürokratik direnç, yüksek donanım bağımlılığı. |
+| **Fransa** | Derin Matematik ve Havacılık | 3D CAD/CAE Tasarımı, Geometrik Modelleme Çözücüler | Matematik ekolünün havacılık (Dassault vb.) tasarımıyla erken birleşmesi | Aşırı karmaşık matematiksel yapıların esnek olmayan modüllerle sunulması, açık kaynak topluluklarına kapalılık. |
+| **Kanada** | Görsel Efektler ve Havacılık | Gerçek Zamanlı Uçuş Simülasyonu, 3D Modelleme | Erken dönem görselleştirme ve simülasyon donanımları geliştirme | Grafik motoru odaklı olup, derin yapay zeka tabanlı fizik çözücülere (PINNs) geçişte yavaş kalmaları. |
 
 ---
 
-## 📚 Müfredat Yapısı
+## 🚀 Biz Nasıl 1 Numara Olacağız? (Stratejik Leapfrogging Manifestomuz)
 
-Hedefimize ulaşmak için izleyeceğimiz teknik yol haritası:
+Kuralları onların koyduğu, on yıllar öncesine dayanan eski kod tabanlarına sahip hantal sistemlerle *onların kendi sahasında* rekabet edemeyiz. **Bizim stratejimiz, oyunu baştan yazmaktır (Leapfrogging).** Teknolojideki paradigma kırılmalarını kaldıraç olarak kullanarak küresel devleri geride bırakacağız:
 
-### Modül 1: Paradigma Kırıcı Temel Bilimler
-- **İleri Matematik:** Lineer Cebir, Optimizasyon Teorisi, Tensor Kalkülüsü
-- **Fizik:** Katı Hal Fiziği, İleri Dinamik, Kuantum Mekaniği (Geleceğin simülasyonları için)
-- **AI Tabanlı Fizik:** Physics-Informed Neural Networks (PINNs)
+### 1. 🧠 "AI-Native" (Yapay Zeka Doğalı) Fizik Çözücüleri
+Mevcut endüstri devleri, 90'larda yazdıkları C++ veya FORTRAN çözücülerinin üzerine yapay zekayı sonradan bir "yama" olarak eklemeye çalışıyorlar. Biz ise projelerimizi en baştan yapay zeka, derin öğrenme ve **PINNs (Physics-Informed Neural Networks)** üzerine kuruyoruz. Klasik sonlu elemanlar (FEM) veya akışkanlar mekaniği (CFD) çözücülerinin günler süren hesaplama yüklerini, fizik yasalarını doğrudan kayıp fonksiyonlarına entegre ettiğimiz derin öğrenme modelleri ile **100 ila 1000 kat daha hızlı ve gerçek zamanlı** simüle edeceğiz.
 
-### Modül 2: Yüksek Performanslı Sistem Geliştirme
-- **Modern C++ (C++17/20):** Düşük gecikmeli (low-latency) sistemler için bellek yönetimi
-- **GPU Programlama:** CUDA ve OpenCL ile paralel hesaplama
-- **Sistem Mimarisi:** Mikroservisler, Dağıtık Sistemler (DDS protokolleri)
+### 2. ⚡ "Agile, Edge & Real-Time" (Çevik, Uç Bilişim ve Gerçek Zamanlı) Odaklılık
+Büyük sunucu çiftliklerine ve devasa süper bilgisayarlara bağımlı hantal simülasyonlar yerine; uç cihazlarda (Edge), otonom sistemlerin (İHA'lar, otonom robotlar) doğrudan kendi yerleşik bilgisayarlarında mikro saniyeler düzeyinde çalışabilen, hafifletilmiş ve yüksek frekanslı gerçek zamanlı simülasyon mimarilerine odaklanacağız. Gelecek, sadece laboratuvarlardaki masaüstü simülasyonlarda değil, sahada kararlar alan akıllı sistemlerin kendi içlerindeki canlı simülasyon motorlarındadır.
 
-### Modül 3: Modern Modelleme ve Simülasyon
-- Ajan Tabanlı Modelleme (Agent-Based Modeling - Akıllı Sürüler için)
-- Otonom Sistem Simülasyonları (ROS2, Gazebo, Carla)
-- Sentetik Veri Üretimi (Yapay zeka modellerini eğitmek için simülasyon kullanımı)
+### 3. 🕸 Açık Kaynak Topluluğu ve Dağıtık Kolektif Zeka
+Bizim en büyük gücümüz ağır bürokrasiye takılmayan, açık kaynak felsefesiyle büyüyen ve küresel ölçekte GitHub'da örgütlenen bağımsız geliştirici topluluğumuzdur. Üniversite duvarlarının dışına taşan, tutkuyla kod yazan, global projelere katkı veren ve geleneksel lisanslama modellerine meydan okuyan bir ekosistem yaratıyoruz. Bu depo, o ekosistemin teknik eğitim kışlasıdır.
 
-### Modül 4: Geleceğin Araçları ve Entegrasyon
-- Unreal Engine 5 / Unity ile Fotogerçekçi Dijital İkizler
-- Edge-AI ve Donanım-Döngüde (HIL) Entegrasyonları
-- Kuantum Simülasyon Algoritmalarına Giriş
+### 4. 🔒 "Security by Design" (Tasarım İtibarıyla Güvenli) Simülasyon
+Simülasyonlar, fiziksel dünyanın hassas ve stratejik kopyalarıdır (dijital ikizler). Bu kopyalar, siber saldırganlar ve endüstriyel casuslar için en değerli hedeflerdir. Geliştireceğimiz simülasyon mimarilerini, en temel seviyeden itibaren siber güvenlik prensipleriyle (veri bütünlüğü, güvenli DDS veri iletimi, sandbox simülasyon çekirdekleri) saracağız. Güvenlik bizde bir yama değil, kodun ilk satırından itibaren var olan bir reflekstir.
+
+---
+
+## 📚 Müfredat Yapısı ve Modüler Yol Haritası
+
+Müfredatımız, temel bilimlerden başlayarak en uç teknolojik entegrasyon seviyesine uzanan 4 ana modülden oluşmaktadır. Her bir modül, kendi içerisinde derin teorik bilgiyi, matematiksel modelleri, pratik kod bloklarını ve referans projeleri barındırmaktadır.
+
+| Modül | Seviye | Odak Alanı | Kritik Yetkinlikler | Yol Haritası Bağlantısı |
+| :--- | :---: | :--- | :--- | :---: |
+| **Modül 1: Paradigma Kırıcı Temel Bilimler** | 🟢 Başlangıç / Orta | Derin Matematik, Lagrange/Hamilton Fiziği, PINNs | SVD, KKT Koşulları, Tensör Kalkülüsü, Diferansiyel Denklemler, PINN Kayıp Fonksiyonları | [Modül 1 Detayları](./modul-1-temel-bilimler/README.md) |
+| **Modül 2: Yüksek Performanslı Sistem Geliştirme** | 🟡 Orta / İleri | Modern C++ (C++20), CUDA, DDS Protokolü, Siber Güvenlik | Özel Allocatorlar, Lock-free Kuyruklar, GPU Thread Hiyerarşisi, Warp Optimizasyonu, RTPS | [Modül 2 Detayları](./modul-2-sistem-gelistirme/README.md) |
+| **Modül 3: Modern Modelleme ve Simülasyon** | 🔴 İleri | Ajan Tabanlı Modelleme (ABM), ROS2, Gazebo/Carla Fizikleri | Boids Algoritması, LiDAR Sensör Modelleme, Sim-to-Real, Domain Randomization | [Modül 3 Detayları](./modul-3-modelleme-simulasyon/README.md) |
+| **Modül 4: Geleceğin Araçları ve Entegrasyon** | 🟣 Uzman | UE5 Entegrasyonu, HIL Sistemleri, RTOS, Kuantum Simülasyon | Lumen/Nanite Render Pipelines, Real-time Co-Simulation (FMI/FMU), VQE, Hamiltonian Trotterization | [Modül 4 Detayları](./modul-4-gelecek-entegrasyon/README.md) |
 
 ---
 
 ## 🛠 Nasıl Başlamalıyım?
 
-Eğer bu devrimin bir parçası olmak istiyorsan:
-1. **Zihniyetini Değiştir:** Biz sadece bir araç (tool) öğrenmiyoruz; o araçları var eden matematiği ve kodu öğreniyoruz.
-2. **Modül 1 ve 2'yi Yut:** Sağlam bir C++ ve Matematik temeli olmadan, yukarıdaki vizyon sadece bir hayaldir.
-3. **Sahaya İn:** Öğrendiğin teoriyi küçük bir robotikte, bir oyun motorunda veya bir açık kaynak projesinde hemen test et.
+Eğer bu dijital devrimin bir parçası olmak istiyorsan, aşağıdaki adımları izle:
+
+1. **Zihniyetini Değiştir:** Biz sadece mevcut hazır ticari yazılımların (Ansys, Matlab vb.) arayüzlerini kullanan "düğme basıcılar" değiliz. Biz, o yazılımların arkasındaki matematiği, fiziği ve kodu en alt katmanda sıfırdan yazan mühendisleriz.
+2. **Matematik ve C++ Temelini Demirle:** Güçlü bir C++ (bellek yönetimi ve paralel programlama) ve İleri Matematik (lineer cebir ve diferansiyel denklemler) temeli olmadan yukarıdaki hedefler sadece birer hayalden ibarettir. [Modül 1](./modul-1-temel-bilimler/README.md) ve [Modül 2](./modul-2-sistem-gelistirme/README.md) içeriklerini hazmederek başla.
+3. **Öğrenirken İnşa Et:** Her teorik başlığın altında yer alan **Pratik Projeleri** kendi yerel bilgisayarında kodla, değiştir, boz ve yeniden kur. Teorinin koda dönüşmediği hiçbir bilgi gerçek değildir.
+
+---
 
 ## 🤝 Katkıda Bulunma (Asker Ol, Komutan Ol)
 
-Bu müfredat statik bir belge değil, yaşayan bir organizmadır. 
-- Yanlış bir bilgi mi gördün? **Düzelt.**
-- Daha iyi bir makale mi buldun? **PR açıp ekle.**
-- Yeni bir teknoloji mi çıktı? **Modül olarak öner.**
+Bu müfredat statik bir belge değil, yaşayan ve sürekli kendini güncelleyen açık kaynaklı bir organizmadır. Küresel hedeflerimize ulaşmak için her bir satır kod ve her bir teorik düzeltme kritik öneme sahiptir.
+- Bir formülde hata mı gördün? **Düzelt ve PR aç.**
+- Endüstriyel projende kullandığın yeni bir HIL standardı veya GPU optimizasyon yöntemi mi var? **Dokümante et ve ekle.**
+- Daha güncel bir akademik makale veya açık kaynak araç mı buldun? **Okuma listelerine entegre et.**
 
-Katkıda bulunmak için depoyu fork'la, kendi branch'inde çalış ve Pull Request gönder. (Detaylar için: `CONTRIBUTING.md`)
+Katkıda bulunmak için depoyu çatallayın (Fork), kendi özellik dalınızda (feature branch) çalışın ve detaylı bir Pull Request gönderin. (Daha fazla bilgi için: [CONTRIBUTING.md](./CONTRIBUTING.md))
 
 ---
+
 *"Geleceği tahmin etmenin en iyi yolu, onu simüle etmektir."*
