@@ -11,13 +11,6 @@ Ajan tabanlı modelleme, bağımsız kararlar alabilen bireysel aktörlerin (aja
 ### A. Craig Reynolds Boids Algoritması (Sürü Simülasyonu)
 Kuş sürülerinin veya balık okullarının kolektif hareketini modellemek için Craig Reynolds tarafından geliştirilen ve donanım seviyesinde paralel olarak koşan üç temel kurala dayalı vektörel algoritmadır.
 
-```
-       1. Separation (Ayrılma)       2. Alignment (Hizalanma)      3. Cohesion (Uyum)
-             \   |   /                      \   \   \                     \  |  /
-            <- (Ajan) ->                    (Ajan) --->                 --> (Ajan) <--
-             /   |   \                      /   /   /                     /  |  \
-```
-
 Her bir $i$ ajanı için anlık ivmelenme (yönlendirme kuvveti - $F_i^{steer}$) şu kuralların ağırlıklı toplamıdır:
 $$F_i^{steer} = w_{sep} v_i^{sep} + w_{ali} v_i^{ali} + w_{coh} v_i^{coh}$$
 
@@ -30,28 +23,47 @@ Ajanların yerel komşularıyla aynı yöne doğru hareket etmesini sağlar. $r_
 $$v_i^{ali} = \left( \frac{1}{N_{local}} \sum_{j \neq i, ||r_j - r_i|| < r_{ali}} v_j \right) - v_i$$
 
 #### 3. Uyum (Cohesion)
-Ajanların sürüden kopmamasını, yerel komşularının kütle merkezine (center of mass) doğru yönelmesini sağlar:
+Ajanların sürüden kopmamasını, yerel komşularının kütle merkezine doğru yönelmesini sağlar:
 $$v_i^{coh} = \left( \frac{1}{N_{local}} \sum_{j \neq i, ||r_j - r_i|| < r_{coh}} r_j \right) - r_i$$
 
 ---
 
-### B. Hücresel Otomat (Cellular Automata) ve Salgın Modellemesi
-Ayrık uzay ve zamanda çalışan, komşuluk ilişkilerine göre durum değiştiren matematiksel ızgara sistemleridir.
+### B. A* Arama ve Dijkstra Algoritmaları (Ajan Yol Bulma Matematiği)
+Simülasyon ortamlarındaki ajanların, bir graf (grid veya yol ağı) üzerinde başlangıçtan hedefe doğru en kısa yolu bulması için kullanılan deterministik arama algoritmalarıdır.
 
-#### Conway's Game of Life Kuralları
-2B bir matriste her hücre Canlı (1) veya Ölü (0) olabilir. Durum geçişleri 8'li komşuluk sayısına ($N$) bağlıdır:
-1. **Yalnızlık (Underpopulation):** Canlı hücrenin $N < 2$ komşusu varsa ölür (0).
-2. **Hayatta Kalma:** Canlı hücrenin $N = 2$ veya $N = 3$ komşusu varsa canlı kalır (1).
-3. **Aşırı Nüfus (Overpopulation):** Canlı hücrenin $N > 3$ komşusu varsa ölür (0).
-4. **Üreme (Reproduction):** Ölü hücrenin tam olarak $N = 3$ komşusu varsa canlanır (1).
+#### Dijkstra Maliyet Fonksiyonu
+Sadece başlangıç noktasından mevcut $n$ düğümüne kadar olan birikimli yol maliyetini ($g(n)$) minimize eder:
+$$f(n) = g(n)$$
 
-#### SIR (Susceptible-Infectious-Recovered) Salgın Modeli
-Toplumdaki bireylerin durum geçişlerini diferansiyel denklemlerle modelleyen temel ABM yapısı:
-$$\frac{dS}{dt} = -\beta \frac{S \cdot I}{N}$$
-$$\frac{dI}{dt} = \beta \frac{S \cdot I}{N} - \gamma I$$
-$$\frac{dR}{dt} = \gamma I$$
+#### A* Arama Maliyet Fonksiyonu
+A* arama yöntemi, Dijkstra'ya ek olarak mevcut düğümden hedefe olan tahmini mesafeyi gösteren bir sezgisel (heuristic - $h(n)$) fonksiyon entegre eder:
+$$f(n) = g(n) + h(n)$$
 
-Burada $\beta$ bulaşma hızını, $\gamma$ ise iyileşme hızını temsil eder. Ajan tabanlı simülasyonda her ajan bu durumlardan birine sahiptir ve uzayda rastgele gezinirken temas halinde durum geçiş matrisine göre enfekte olur.
+**Kullanılan Sezgisel Formülleri:**
+1. **Manhattan Mesafesi (Manhattan Distance - Izgara hareketlerinde):**
+   $$h(n) = |x_n - x_{goal}| + |y_n - y_{goal}|$$
+2. **Öklid Mesafesi (Euclidean Distance - Serbest 2B/3B yönlerde):**
+   $$h(n) = \sqrt{(x_n - x_{goal})^2 + (y_n - y_{goal})^2}$$
+
+*Admissibility (Kabul Edilebilirlik):* A* algoritmasının her zaman en kısa yolu bulabilmesi için, $h(n)$ sezgisel değerinin gerçek optimum maliyetten ($h^*(n)$) asla büyük olmaması gerekir ($h(n) \le h^*(n)$).
+
+---
+
+### C. Helbing Sosyal Kuvvet Modeli (Social Forces Model - Yaya Kalabalık Simülasyonu)
+Ajanların (yayaların) fiziksel temas olmadan birbirlerinden, engellerden ve hedeflerden nasıl kaçındıklarını Newtonian dinamiklerle açıklayan diferansiyel modeldir:
+
+$$m_i \frac{d\mathbf{v}_i}{dt} = \mathbf{f}_i^{des} + \sum_{j \neq i} \mathbf{f}_{ij}^{rep} + \sum_{w} \mathbf{f}_{iw}^{wall}$$
+
+Burada:
+- $\mathbf{f}_i^{des} = m_i \frac{v_i^0 \mathbf{e}_i - \mathbf{v}_i}{\tau}$: Yayanın kendi hedef yönüne ($e_i$) doğru gitme isteği (relaxation time $\tau$ parametresiyle).
+- $\mathbf{f}_{ij}^{rep} = A_i e^{(r_{ij} - d_{ij})/B_i} \mathbf{n}_{ij}$: Diğer yayalardan ($j$) kaçınma amaçlı üstel itme kuvveti.
+- $\mathbf{f}_{iw}^{wall}$: Duvarlardan ve engellerden kaçınmayı sağlayan itici fiziksel kuvvet.
+
+---
+
+### D. Hücresel Otomat (Cellular Automata) ve Salgın Modellemesi
+- **Conway's Game of Life Kuralları**
+- **SIR (Susceptible-Infectious-Recovered) Salgın Modeli**
 
 ---
 
@@ -60,82 +72,98 @@ Burada $\beta$ bulaşma hızını, $\gamma$ ise iyileşme hızını temsil eder.
 Otonom araçların ve robotların gerçek dünyada test edilmesi yüksek maliyetli ve tehlikelidir. Simülasyon ortamları, bu sistemlerin kontrol algoritmalarının güvenle geliştirilmesini sağlar.
 
 ### A. ROS2 (Robot Operating System) ve tf2 Kütüphanesi
-ROS2, DDS veri yolu üzerinde koşan, otonom sistemler için standartlaştırılmış robotik ara yazılımıdır (middleware).
-
-#### Düğüm (Node) Tipleri ve Yaşam Döngülü Düğümler (Lifecycle Nodes)
-Güvenlik açısından kritik robotik uygulamalarda, düğümlerin durumları deterministik olmalıdır. ROS2 Lifecycle Nodes şu durumları yönetir:
-- **Unconfigured (Yapılandırılmamış):** Düğüm belleğe yüklendi ancak kaynaklar ayrılmadı.
-- **Inactive (Pasif):** Parametreler yüklendi, yayıncılar oluşturuldu ancak veri akışı durduruldu.
-- **Active (Aktif):** Tüm veri döngüleri çalışıyor.
-- **Finalized (Sonlandırılmış):** Kaynaklar serbest bırakıldı.
-
-```
-       [ Unconfigured ] ---------> (Configure) ---------> [ Inactive ]
-              ^                                                 |
-              | <------- (Cleanup) <------- (Activate) <--------+
-              |                                                 v
-              +----------------- (Deactivate) <--------- [ Active ]
-```
-
-#### tf2 Koordinat Dönüşüm Ağacı
-Robotun üzerindeki sensörlerin, tekerleklerin ve haritanın koordinat sistemleri (frames) birbirine bağlı bir ağaç yapısında (`tf2 tree`) modellenir. Örneğin:
-`/map -> /odom -> /base_link -> /laser_link`
-
-Herhangi bir zaman diliminde lazer sensöründen alınan 2B nokta bulutu ($p_{laser}$), tf2 ağacı üzerindeki homojen dönüşüm matrisleri ($T_{B}^A$) çarpılarak doğrudan küresel harita koordinat sistemine ($p_{map}$) dönüştürülür:
-$$p_{map} = T_{odom}^{map} \cdot T_{base\_link}^{odom} \cdot T_{laser\_link}^{base\_link} \cdot p_{laser}$$
-
-Burada dönüşüm matrisleri kuaterniyonlar (quaternions: $x, y, z, w$) ile rotasyonu ve ötelemeyi ifade eder.
+- **Düğüm Tipleri ve Yaşam Döngülü Düğümler (Lifecycle Nodes)**
+- **tf2 Koordinat Dönüşüm Ağacı**
 
 ---
 
-### B. Fizik Motorları (Gazebo & CARLA) ve Sensör Modelleme
-Gerçekçi simülasyonlar, fizik motorlarının doğruluğuna dayanır.
+### B. Robot Kinematik Tanımlama Standartları (URDF ve SDF)
+Robotların eklemleri (joints) ve uzuvları (links) arasındaki geometrik ve dinamik ilişkileri simülatörlere bildirmek için kullanılan XML tabanlı döküman standartlarıdır.
 
-#### Fizik Çözücü Algoritmaları
-- **ODE (Open Dynamics Engine):** Rijit cisim dinamikleri için LCP (Linear Complementarity Problem) çözücülerini kullanır. Robot eklemleri ve temas mekaniklerinde son derece hızlıdır.
-- **NVIDIA PhysX:** CARLA ve Isaac Sim tarafından kullanılır. GPU üzerinde binlerce cismin temas, sürtünme ve çarpışma fiziklerini gerçek zamanlı çözer.
+- **URDF (Unified Robot Description Format):** ROS ekosisteminde standarttır. Temel kinematik ağaç (acyclic tree) yapılarını destekler.
+- **SDF (Simulation Description Format):** Gazebo tarafından geliştirilmiştir. Kapalı devre kinematik halkaları (closed-loop joints) ve çoklu robot dünyalarını tek bir dosyada tanımlayabilir.
 
-#### LiDAR Sensör Işın İzleme (Ray-Casting) Matematiği
-LiDAR sensörü simüle edilirken, sensör merkezinden dışarı doğru belirli açısal adımlarla ($\Delta\theta$, $\Delta\phi$) sanal lazer ışınları (Rays) fırlatılır. Her bir ışın için 3D sahnedeki üçgen mesh yapısıyla kesişim noktası (Ray-Triangle Intersection) hesaplanır. Kesişim noktası bulmak için **Möller-Trumbore Algoritması** kullanılır:
-$$T(t) = (1-u-v)P_0 + uP_1 + vP_2$$
+#### Örnek Bir Eklem (Joint) URDF XML Yapısı:
+```xml
+<robot name="simple_manipulator">
+  <link name="base_link">
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1"/>
+    </inertial>
+  </link>
 
-Hesaplanan mesafe $d = ||T(t) - P_{sensor}||$ değerine Gaussian sensör gürültüsü ($w \sim \mathcal{N}(0, \sigma^2)$) eklenerek gerçekçi nokta bulutu (Point Cloud) üretilir.
+  <link name="arm_link">
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.02" ixy="0.0" ixz="0.0" iyy="0.02" iyz="0.0" izz="0.02"/>
+    </inertial>
+  </link>
+
+  <joint name="joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="arm_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="1.0"/>
+    <dynamics damping="0.1" friction="0.05"/>
+  </joint>
+</robot>
+```
+
+---
+
+### C. Durum Tahmini ve Genişletilmiş Kalman Filtresi (EKF - Extended Kalman Filter)
+Otonom robotların simülasyon döngüsünde, tekerlek enkoderlerinden gelen Odometri verileri ile IMU/GPS sensör verileri birleştirilerek robotun gerçek konumu tahmin edilir. Doğrusal olmayan (non-linear) dinamik sistemler için EKF denklemleri iki adımdan oluşur:
+
+```
+                  +--------------------------------+
+                  |    Predict (Tahmin Adımı)      |
+                  |  - f(x_k-1, u_k) ile tahmin et |
+                  |  - Kovaryansı P_k|k-1 hesapla  |
+                  +--------------------------------+
+                                  |
+                                  v
+                  +--------------------------------+
+                  |    Update (Güncelleme Adımı)   |
+                  |  - Kalma Kazancı K_k hesapla   |
+                  |  - x_k|k ve P_k|k'yı güncelle  |
+                  +--------------------------------+
+```
+
+#### 1. Tahmin (Predict) Adımı:
+Sistemin non-linear durum geçiş fonksiyonu $f$ ve Jacobian matrisi $F_k = \frac{\partial f}{\partial x}$ olmak üzere:
+$$\hat{x}_{k|k-1} = f(\hat{x}_{k-1|k-1}, \mathbf{u}_k)$$
+$$P_{k|k-1} = F_k P_{k-1|k-1} F_k^T + Q$$
+
+Burada $P$ hata kovaryans matrisi, $Q$ ise sistem gürültü kovaryansıdır.
+
+#### 2. Güncelleme (Update) Adımı:
+Ölçüm fonksiyonu $h$, sensör gürültüsü $R$ ve Jacobian matrisi $H_k = \frac{\partial h}{\partial x}$ olmak üzere:
+$$\tilde{\mathbf{y}}_k = \mathbf{z}_k - h(\hat{x}_{k|k-1}) \quad \text{(Ölçüm Artığı)}$$
+$$S_k = H_k P_{k|k-1} H_k^T + R$$
+$$K_k = P_{k|k-1} H_k^T S_k^{-1} \quad \text{(Kalman Kazancı)}$$
+$$\hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k \tilde{\mathbf{y}}_k \quad \text{(Durum Güncelleme)}$$
+$$P_{k|k} = (I - K_k H_k) P_{k|k-1} \quad \text{(Kovaryans Güncelleme)}$$
+
+---
+
+### D. Fizik Motorları (Gazebo & CARLA) ve Sensör Modelleme
+- **Fizik Çözücü Algoritmaları**
+- **LiDAR Sensör Işın İzleme (Ray-Casting) Matematiği**
 
 ---
 
 ## 🖼️ 3. Sentetik Veri Üretimi ve Sim-to-Real Köprüsü
 
-Simülasyonda eğitilen yapay zeka modelleri (örneğin kamera görüntülerinden şerit takip eden evrişimli sinir ağları) doğrudan gerçek dünyaya alındığında çalışmaz. Bu duruma **Sim-to-Real Gap (Simülasyondan Gerçeğe Uçurumu)** denir.
-
-### A. Domain Randomization (Alan Rastgeleleştirmesi)
-Simülasyondaki ortamın gerçek dünyaya mükemmel şekilde benzemesi imkansızdır. Biz de ortamı benzersiz kılmak yerine, fiziksel parametreleri ve görselleri yapay zekanın ezberleyemeyeceği kadar geniş bir aralıkta rastgele değiştiririz:
-- **Görsel Alan:** Dokular (textures), ışık açıları, gölge yoğunlukları, kamera kontrast ve gürültü seviyeleri her sahnede rastgele atanır.
-- **Fiziksel Alan:** Tekerlek sürtünme katsayıları ($\mu$), cisimlerin kütleleri ($m$), motor tork sınırları, sensör gecikmeleri rastgele değiştirilir.
-
-Yapay zeka bu kaotik simülasyon dünyasında başarılı olmayı öğrendiğinde, gerçek dünyayı simülasyondaki milyonlarca rastgele durumdan "sadece biri" olarak algılar ve sorunsuz çalışır (**Robustness**).
-
-### B. Domain Adaptation ve CycleGAN
-Eğer fiziksel gerçeklik çok yüksek olmak zorundaysa, simülasyondan alınan sentetik görüntüler yapay sinir ağları ile gerçekçi görüntülere dönüştürülür. **CycleGAN (Çevrimsel Çekişmeli Üretici Ağlar)** kullanılarak simülasyon dünyası (Domain A) ile gerçek dünya (Domain B) arasında eşlenmemiş görsel transferi yapılır. Bu sayede simülasyon kameraları fotogerçekçi seviyeye çekilir.
+- **Domain Randomization (Alan Rastgeleleştirmesi)**
+- **Domain Adaptation ve CycleGAN**
 
 ---
 
 ## 🛠️ Pratik Proje: ROS2 & LiDAR Tabanlı Otonom Engel Kaçınma Simülasyonu
 
 Bu projede, simüle edilmiş bir robotun LiDAR verilerini dinleyen ve önünde bir engel gördüğünde robotu güvenli yöne döndüren bir ROS2 Python düğümü tasarlayacağız.
-
-```
-                  +--------------------------------+
-                  |  ROS2 Gazebo/Carla Simülatörü   |
-                  +--------------------------------+
-                            |               ^
-   LiDAR Nokta Bulutu /scan |               | Tekerlek Hızları /cmd_vel
-   (LaserScan Mesajı)       v               | (Twist Mesajı)
-                  +--------------------------------+
-                  |  ObstacleAvoidanceNode (Python)|
-                  +--------------------------------+
-```
-
-### Python ROS2 Düğüm Şablonu
 
 ```python
 import rclpy
@@ -147,7 +175,6 @@ class ObstacleAvoidanceNode(Node):
     def __init__(self):
         super().__init__('obstacle_avoidance_node')
         
-        # Lazer Tarama (LiDAR) Verisini Dinleme
         self.subscription = self.create_subscription(
             LaserScan,
             '/scan',
@@ -155,19 +182,14 @@ class ObstacleAvoidanceNode(Node):
             10
         )
         
-        # Robot Tekerlek Hızlarını Yayınlama (Publish)
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
-        
-        self.safe_distance = 1.0  # Engel kaçınma sınırı (1 metre)
+        self.safe_distance = 1.0
         self.get_logger().info('Otonom Engel Kaçınma Düğümü Başlatıldı.')
 
     def lidar_callback(self, msg):
-        # LiDAR ışınlarının ön bölgeyi kapsayan kısmı (örneğin -30 ila +30 derece arası)
-        # LaserScan verisindeki 'ranges' dizisi açısal sırayla mesafeleri tutar.
         num_rays = len(msg.ranges)
-        front_rays = msg.ranges[int(num_rays*5/12) : int(num_rays*7/12)] # Ön 60 derecelik açı
+        front_rays = msg.ranges[int(num_rays*5/12) : int(num_rays*7/12)]
         
-        # Geçersiz (sonsuz veya sıfır) değerleri filtreleme
         valid_ranges = [r for r in front_rays if msg.range_min < r < msg.range_max]
         
         if not valid_ranges:
@@ -178,13 +200,11 @@ class ObstacleAvoidanceNode(Node):
 
         twist_msg = Twist()
         if min_front_dist < self.safe_distance:
-            # Engel var! İleri hızı durdur ve kendi etrafında dön
             twist_msg.linear.x = 0.0
-            twist_msg.angular.z = 0.5  # Sol tarafa dönme hızı (rad/s)
+            twist_msg.angular.z = 0.5
             self.get_logger().warn('!!! ENGEL TESPİT EDİLDİ !!! Dönülüyor...')
         else:
-            # Yol temiz, düz git
-            twist_msg.linear.x = 0.3  # İleri hız (m/s)
+            twist_msg.linear.x = 0.3
             twist_msg.angular.z = 0.0
             
         self.publisher_.publish(twist_msg)
@@ -209,16 +229,13 @@ if __name__ == '__main__':
 ## 📚 4. Kaynaklar ve Sektörel Okuma Listesi
 
 ### Temel Kitaplar
-1. **An Introduction to Agent-Based Modeling** - *Uri Wilensky and William Rand* (Ajan tabanlı sistemler ve NetLogo/Python modelleri için referans kitap).
-2. **Springer Handbook of Robotics** - *Bruno Siciliano and Oussama Khatib* (Robotik kinematiği, tf koordinat dönüşümleri ve sensör fizikleri için nihai el kitabı).
-3. **Programming Robots with ROS2** - *Lentin Joseph* (ROS2 düğüm yapıları, mesajlar ve simülasyon entegrasyonu için pratik rehber).
-
-### Akademik Çalışmalar ve Standartlar
-- **ASAM OpenSCENARIO:** Otonom sürüş testleri için dinamik senaryo tanımlama standardı teknik dökümanı.
-- **ASAM OpenDRIVE:** Yol ağlarının ve statik yol geometrilerinin XML tabanlı standardı.
+1. **An Introduction to Agent-Based Modeling** - *Uri Wilensky and William Rand*.
+2. **Springer Handbook of Robotics** - *Bruno Siciliano and Oussama Khatib*.
+3. **Probabilistic Robotics** - *Sebastian Thrun, Wolfram Burgard, and Dieter Fox* (Kalman Filtreleri ve EKF durum tahmini için dünya standardı başucu kitabı).
 
 ---
 
 ## 👨‍💻 Bölüm Egzersizleri
-1. **Boids Sınır Koşulları:** Sürü simülasyonunda ajanlar 2B uzayın sınırlarına geldiğinde yansıma (reflective boundary) veya ekranın diğer tarafından çıkma (periodic boundary) işlemlerinin vektör matematiğini tasarlayın.
-2. **Möller-Trumbore Entegrasyonu:** Kağıt üzerinde veya Python'da bir doğrunun (ışın) bir üçgen mesh yüzeyi ile kesişip kesişmediğini belirleyen Möller-Trumbore algoritmasının matrisel formülasyonunu kodlayın.
+1. **Boids Sınır Koşulları:** Sürü simülasyonunda yansıma (reflective boundary) veya periodic boundary işlemlerinin vektör matematiğini tasarlayın.
+2. **EKF Jacobian Hesabı:** Basit bir diferansiyel sürüşlü (differential drive) robotun kinematik modeli için $F_k$ Jacobian matrisini kağıt üzerinde el ile hesaplayın.
+3. **Helbing Simülasyonu:** Helbing sosyal kuvvet modelini 2B yaya geçiş problemi üzerinde simüle eden mini bir Python kodu tasarlayın (Matplotlib animasyonu ile).

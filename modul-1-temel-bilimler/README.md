@@ -24,7 +24,33 @@ Burada:
 
 ---
 
-### B. Optimizasyon Teorisi ve Kısıtlı Optimizasyon
+### B. Galerkin Zayıf Form Yöntemi (Sonlu Elemanlar Analizi - FEM Temeli)
+Sürekli fiziksel problemleri yöneten diferansiyel denklemler (Güçlü Form - Strong Form) bilgisayarda doğrudan çözülemez. Galerkin yöntemi, diferansiyel denklemleri integrallenebilir bir zayıf forma (Weak Form) dönüştürerek çözümü mümkün kılar.
+
+Bir sınır değer problemi ele alalım:
+$$\mathcal{A}(u) - f = 0 \quad \text{bölgede } \Omega$$
+$$u = 0 \quad \text{sınırda } \partial\Omega$$
+
+Burada $\mathcal{A}$ bir diferansiyel operatördür. Bu denklemi test fonksiyonu ($v$) ile çarparak tüm bölgede integre ederiz (**Ağırlıklı Kalanlar Metodu - Weighted Residuals**):
+$$\int_{\Omega} (\mathcal{A}(u) - f)v \, d\Omega = 0 \quad \forall v \in \mathcal{V}$$
+
+Kısmi entegrasyon (Green teoremi) uygulayarak diferansiyel mertebesini düşürürüz ve zayıf formu elde ederiz:
+$$a(u, v) = L(v)$$
+
+Galerkin yaklaşımında, sonsuz boyutlu $\mathcal{V}$ uzayı yerine sonlu boyutlu $\mathcal{V}_h$ alt uzayını seçeriz. $u$ ve $v$ fonksiyonlarını baz fonksiyonları ($\phi_i$) cinsinden ayrıklaştırırız:
+$$u_h(x) = \sum_{j=1}^n u_j \phi_j(x), \quad v_h(x) = \phi_i(x)$$
+
+Bu yerleştirme sonucunda diferansiyel denklemimiz çözülebilir doğrusal bir denklem sistemine dönüşür:
+$$K \mathbf{u} = \mathbf{F}$$
+
+Burada:
+- $K_{ij} = a(\phi_j, \phi_i)$: Rijitlik Matrisi (Stiffness Matrix)
+- $F_i = L(\phi_i)$: Yük Vektörü (Force Vector)
+- $\mathbf{u}$: Çözülmek istenen bilinmeyen katsayılar vektörü.
+
+---
+
+### C. Optimizasyon Teorisi ve Kısıtlı Optimizasyon
 Simülasyon sistemleri genellikle bir enerji fonksiyonunu minimize etmeye veya bir sistemi dengeye (equilibrium) getirmeye çalışır.
 
 #### Karush-Kuhn-Tucker (KKT) Koşulları
@@ -37,7 +63,7 @@ Bu problemin yerel optimum noktası $x^*$ için Lagrange fonksiyonu:
 $$\mathcal{L}(x, \lambda, \nu) = f(x) + \sum_{i=1}^m \lambda_i g_i(x) + \sum_{j=1}^p \nu_j h_j(x)$$
 
 Burada $x^*$ noktasının optimum olması için **KKT Koşullarını** sağlaması gerekir:
-1. **İstasyonerlik (Stationarity):** $\nabla_x \mathcal{L}(x^*, \lambda^*, \nu^*) = 0$
+1. **İstasyonerlik (Stationarity):** $\nabla_x \mathcal{L}(x^*, \lambda^*, \nu*) = 0$
 2. **Primal Uygunluk (Primal Feasibility):** $g_i(x^*) \le 0$ ve $h_j(x^*) = 0$
 3. **Dual Uygunluk (Dual Feasibility):** $\lambda_i^* \ge 0$
 4. **Tamamlayıcı Gevşeklik (Complementary Slackness):** $\lambda_i^* g_i(x^*) = 0$
@@ -46,7 +72,7 @@ Burada $x^*$ noktasının optimum olması için **KKT Koşullarını** sağlamas
 
 ---
 
-### C. Tensör Kalkülüsü ve Einstein Toplam Konvansiyonu
+### D. Tensör Kalkülüsü ve Einstein Toplam Konvansiyonu
 Fiziksel alanlar (stres tensörleri, akışkan hız gradyanları vb.) koordinat sistemlerinden bağımsız tensörel ifadelerle modellenir.
 
 #### Einstein Toplam Konvansiyonu
@@ -66,8 +92,24 @@ $$ds^2 = g_{ij} dx^i dx^j$$
 
 Klasik mühendislik yaklaşımları Newtonian mekaniğe ($F=ma$) dayanırken, gelişmiş simülasyon motorları enerjinin korunumu ilkelerine dayanan analitik mekanik formülasyonlarını kullanır.
 
-### A. Lagrange ve Hamilton Mekaniği
-Newtonian mekanik, çoklu kısıtlara sahip sistemlerde (örneğin birbirine bağlı robotik kollar) kısıt kuvvetlerini tek tek hesaplamak zorunda olduğu için son derece verimsizdir. Analitik mekanik ise bu kısıt kuvvetlerini sistemin serbestlik derecesine indirgeyerek yok eder.
+### A. Navier-Stokes Akışkanlar Dinamiği Denklemleri (CFD Temeli)
+Akışkanların (sıvılar ve gazlar) hareketini açıklayan, kütlenin ve momentumun korunumu yasalarına dayanan diferansiyel denklem setidir. Sıkıştırılamaz bir Newtonian akışkan için vektörel formülasyon:
+
+$$\rho \left( \frac{\partial \mathbf{u}}{\partial t} + \mathbf{u} \cdot \nabla \mathbf{u} \right) = -\nabla p + \mu \nabla^2 \mathbf{u} + \mathbf{f}$$
+$$\nabla \cdot \mathbf{u} = 0 \quad \text{(Süreklilik Denklemi)}$$
+
+Burada:
+- $\rho$: Akışkan özkütlesi (density)
+- $\mathbf{u}$: 3 boyutlu hız vektör alanı ($[u_x, u_y, u_z]^T$)
+- $p$: Basınç alanı
+- $\mu$: Dinamik viskozite katsayısı
+- $\mathbf{f}$: Yerçekimi gibi dış hacimsel kuvvetler (body forces)
+- $\mathbf{u} \cdot \nabla \mathbf{u}$: **Konvektif İvmelenme** terimidir; doğrusal olmayan (non-linear) yapısıyla türbülanslı akışların ve kaotik girdapların temel sebebidir.
+
+---
+
+### B. Lagrange ve Hamilton Mekaniği
+Newtonian mekanik, çoklu kısıtlara sahip sistemlerde kısıt kuvvetlerini tek tek hesaplamak zorunda olduğu için son derece verimsizdir. Analitik mekanik ise bu kısıt kuvvetlerini sistemin serbestlik derecesine indirgeyerek yok eder.
 
 #### Lagrange Mekaniği
 Sistemin kinetik enerjisi $T(q, \dot{q})$ ve potansiyel enerjisi $V(q)$ olmak üzere, **Lagrangian ($L$)** fonksiyonu:
@@ -76,8 +118,6 @@ $$L = T - V$$
 **Euler-Lagrange Denklemi:**
 $$\frac{d}{dt} \left( \frac{\partial L}{\partial \dot{q}_i} \right) - \frac{\partial L}{\partial q_i} = Q_i$$
 
-Burada $q_i$ genelleştirilmiş koordinatları, $\dot{q}_i$ genelleştirilmiş hızları ve $Q_i$ ise sisteme dışarıdan etki eden korunumsuz (non-conservative) kuvvetleri (örneğin sürtünme) temsil eder.
-
 #### Hamilton Mekaniği
 Lagrangian'ın genelleştirilmiş hızlar yerine genelleştirilmiş momentumlar ($p_i = \frac{\partial L}{\partial \dot{q}_i}$) cinsinden tanımlanmış halidir. **Hamiltonian ($H$)** fonksiyonu:
 $$H(q, p) = \sum_i p_i \dot{q}_i - L$$
@@ -85,26 +125,30 @@ $$H(q, p) = \sum_i p_i \dot{q}_i - L$$
 **Hamilton Kanonik Denklemleri:**
 $$\dot{q}_i = \frac{\partial H}{\partial p_i}, \quad \dot{p}_i = -\frac{\partial H}{\partial q_i}$$
 
-**Simülasyondaki Avantajı:** Hamilton mekaniği, faz uzayında (phase space) korunumlu bir akış tanımlar. Bu sayede, simülasyonlarda uzun süreli integrasyonlarda enerjinin yapay olarak artmasını veya azalmasını engelleyen **Semplektik İntegratörlerin (Symplectic Integrators)** tasarlanmasını sağlar.
+---
+
+### C. Nümerik İntegrasyon Hiyerarşisi (Sayısal Çözücüler)
+Zamanda adım adım koşan simülasyonların doğruluğu, seçilen nümerik integrasyon algoritmasına bağlıdır.
+
+| Çözücü Yöntemi | Matematiksel Mertebe | Semplektik mi? (Enerji Korur mu?) | Kararlılık Limiti | Tercih Edildiği Alanlar |
+| :--- | :---: | :---: | :--- | :--- |
+| **Semplektik Euler (Symplectic Euler)** | 1. Derece | **Evet** | Düşük | Gezegen yörünge simülasyonları, uzun süreli kararlı sistemler |
+| **Velocity Verlet** | 2. Derece | **Evet** | Orta | Moleküler Dinamik (MD) simülasyonları, atomik çarpışmalar |
+| **Runge-Kutta-Fehlberg (RKF45)** | 4-5. Derece (Adaptif) | Hayır | Çok Yüksek (Hata kontrollü) | Kaotik veya hızlı tetiklenen sistemler (Double Pendulum, hidrolik şoklar) |
+
+**Adaptif Adım Boyutu Hata Denetimi (RKF45):** 4. ve 5. derece Runge-Kutta çözümlerinin farkı alınarak yerel kesme hatası ($e_{n+1}$) hesaplanır. Eğer bu hata hedeflenen toleranstan büyükse, simülasyon adım boyutu ($\Delta t$) otomatik olarak küçültülür:
+$$e_{n+1} = |y_{n+1} - z_{n+1}| \le \text{Tol}$$
 
 ---
 
-### B. Katı Hal Fiziği ve Moleküler Dinamik
+### D. Katı Hal Fiziği ve Moleküler Dinamik
 Malzemelerin mikroskobik düzeydeki davranışlarını simüle etmek, makroskobik mekanik özelliklerin tahmin edilmesini sağlar.
 
 #### Lennard-Jones Potansiyeli
 İki nötr atom arasındaki etkileşim enerjisini modelleyen yarı-ampirik potansiyel:
 $$V_{LJ}(r) = 4\epsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^6 \right]$$
 
-Burada:
-- $r$: Atomlar arası mesafe.
-- $\epsilon$: Potansiyel kuyusunun derinliği (bağ enerjisinin gücü).
-- $\sigma$: Atomlar arası net çekim kuvvetinin sıfır olduğu mesafe.
-- $r^{-12}$ terimi: Pauli dışlama ilkesinden kaynaklanan kısa menzilli itmeyi (repulsion) modeller.
-- $r^{-6}$ terimi: Van der Waals kuvvetlerinden kaynaklanan uzun menzilli çekimi (attraction) modeller.
-
-**Simülasyondaki Kullanımı:** Moleküler Dinamik (MD) simülasyonlarında, milyonlarca atomun hareketi Verlet integrasyonu kullanılarak bu potansiyel üzerinden hesaplanır:
-$$r(t + \Delta t) \approx 2r(t) - r(t - \Delta t) + a(t)\Delta t^2$$
+**Simülasyondaki Kullanımı:** Moleküler Dinamik (MD) simülasyonlarında, milyonlarca atomun hareketi Verlet integrasyonu kullanılarak bu potansiyel üzerinden hesaplanır.
 
 ---
 
@@ -148,22 +192,28 @@ Bir diferansiyel denklem sistemi (PDE) ele alalım:
 $$u_t + \mathcal{N}[u] = 0, \quad x \in \Omega, \quad t \in [0, T]$$
 Sınır koşulu (Boundary Condition): $\mathcal{B}[u] = 0, \quad x \in \partial\Omega$
 
-Burada $\mathcal{N}$ lineer veya lineer olmayan bir diferansiyel operatördür. PINN, bu sistemi çözmek için parametreleri $\theta$ olan bir sinir ağı $u_\theta(x, t)$ tanımlar.
+PINN, bu sistemi çözmek için parametreleri $\theta$ olan bir sinir ağı $u_\theta(x, t)$ tanımlar.
 
 ### B. Kayıp Fonksiyonunun Yapısı
 PINN sinir ağı, geleneksel ağlar gibi sadece etiketli veri ile eğitilmez. Fizik yasaları (PDE) ağın kayıp (loss) fonksiyonuna doğrudan dahil edilir:
 $$\mathcal{L}_{PINN}(\theta) = \mathcal{L}_{data}(\theta) + \lambda_{PDE} \mathcal{L}_{PDE}(\theta) + \lambda_{BC} \mathcal{L}_{BC}(\theta)$$
 
-Burada terimler şu şekilde tanımlanır:
-1. **Deneysel Veri Kaybı (Data Loss):**
-   $$\mathcal{L}_{data}(\theta) = \frac{1}{N_{data}} \sum_{i=1}^{N_{data}} |u_\theta(x_i^{data}, t_i^{data}) - u_i^{data}|^2$$
-2. **Fiziksel Denklem Kaybı (PDE Residual Loss):**
-   $$\mathcal{L}_{PDE}(\theta) = \frac{1}{N_{PDE}} \sum_{i=1}^{N_{PDE}} \left| \frac{\partial u_\theta}{\partial t} (x_i^{PDE}, t_i^{PDE}) + \mathcal{N}[u_\theta(x_i^{PDE}, t_i^{PDE})] \right|^2$$
-3. **Sınır ve Başlangıç Koşulu Kaybı (Boundary/Initial Loss):**
-   $$\mathcal{L}_{BC}(\theta) = \frac{1}{N_{BC}} \sum_{i=1}^{N_{BC}} |\mathcal{B}[u_\theta(x_i^{BC}, t_i^{BC})]|^2$$
+---
 
-### C. Otomatik Diferansiyelleme (Automatic Differentiation - AD)
-PDE kaybındaki türev terimleri ($\frac{\partial u}{\partial t}$, $\frac{\partial^2 u}{\partial x^2}$ vb.) sayısal farklar (numerical finite differences) ile değil, sinir ağının geri yayılım (backpropagation) mekanizmasında kullanılan **Otomatik Diferansiyelleme (AD)** ile makine hassasiyetinde ($\approx 10^{-16}$) hesaplanır. Bu sayede hiçbir mesh bağımlılığı kalmaz; simülasyon tamamen sürekli (continuous) hale gelir.
+### C. Fourier Sinir Operatörleri (FNO) ve DeepONet (Operatör Öğrenimi)
+PINN'lerin en büyük dezavantajı **instance-specific** olmalarıdır. Yani sınır koşulu veya diferansiyel katsayılar değiştiğinde, sinir ağının en baştan eğitilmesi gerekir. **Fourier Neural Operators (FNO)** ve **DeepONet** ise diferansiyel denklemlerin kendisini değil, parametrelerden çözüm alanlarına eşleme yapan **Matematiksel Operatörleri** öğrenir.
+
+#### Fourier Neural Operator (FNO) Matematiksel Temeli
+FNO, uzaysal özellikleri Hızlı Fourier Dönüşümü (FFT) ile frekans uzayına taşır, burada global evrişim (convolution) işlemlerini filtre matrisleri ile yaptıktan sonra tekrar uzay boyutuna geri döner:
+$$v^{(l+1)}(x) = \sigma \left( W v^{(l)}(x) + \mathcal{F}^{-1} \left( R \cdot \mathcal{F}(v^{(l)}) \right)(x) \right)$$
+
+Burada:
+- $\mathcal{F}$ ve $\mathcal{F}^{-1}$: İleri ve ters Fourier dönüşümleri
+- $R$: Frekans uzayında öğrenilebilir karmaşık parametreler matrisi (düşük frekans modlarını filtreler)
+- $W$: Doğrusal bir artık (residual) bağlantı matrisi
+- $\sigma$: Doğrusal olmayan aktivasyon fonksiyonu.
+
+**Avantajı:** FNO bir kez eğitildikten sonra, çözünürlükten bağımsız (resolution-independent) olarak, mesh boyutuna takılmadan milisaniyeler içerisinde karmaşık Navier-Stokes akışkan çözümlerini tahmin edebilir.
 
 ---
 
@@ -268,10 +318,12 @@ plt.show()
 4. **Deep Learning** - *Ian Goodfellow, Yoshua Bengio, and Aaron Courville* (PINN yapılarına geçmeden önce derin öğrenmenin temellerini anlamak için).
 
 ### Akademik Makaleler
-* Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). **Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations.** *Journal of Computational Physics*, 378, 686-707. (PINNs alanını başlatan çığır açıcı makale).
+* Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). **Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations.** *Journal of Computational Physics*, 378, 686-707.
+* Li, Z., et al. (2020). **Fourier Neural Operator for Parametric Partial Differential Equations.** *arXiv preprint arXiv:2010.08895*. (FNO modelini tanıtan çığır açıcı çalışma).
 
 ---
 
 ## 👨‍💻 Bölüm Egzersizleri
 1. **SVD Uygulaması:** Python'da numpy kullanarak 1000x1000 boyutunda rastgele bir matris üretin. Bu matrise SVD uygulayın. Sadece en büyük 10 tekil değeri ($\sigma_1 \dots \sigma_{10}$) kullanarak orijinal matrise yaklaşın. Orijinal matris ile yaklaşılan matris arasındaki Frobenius Norm hatasını hesaplayın.
-2. **PINN Analizi:** Yukarıdaki PINN grafik şemasını inceleyerek, zamana bağlı 1B Isı Denklemi ($u_t - \alpha u_{xx} = 0$) için $\mathcal{L}_{PDE}$ terimini kağıt üzerinde açıkça yazın.
+2. **PINN Analizi:** Zamana bağlı 1B Isı Denklemi ($u_t - \alpha u_{xx} = 0$) için $\mathcal{L}_{PDE}$ terimini kağıt üzerinde açıkça yazın.
+3. **Galerkin Ayrıklaştırma:** $u'' + u = 0, u(0)=0, u(1)=0$ diferansiyel denklemi için zayıf formu kağıt üzerinde adım adım türetin.
