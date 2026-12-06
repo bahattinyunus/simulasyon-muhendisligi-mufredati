@@ -88,3 +88,7 @@ Katkıda bulunmak için depoyu çatallayın (Fork), kendi özellik dalınızda (
 ---
 
 *"Geleceği tahmin etmenin en iyi yolu, onu simüle etmektir."*
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
